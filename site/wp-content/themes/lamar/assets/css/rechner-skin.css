@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Preisrechner (Plugin lamar-rechner) im Lamar-Design.
+   Wird nach plugins/lamar-rechner/assets/css/rechner.css geladen. Zuerst die
+   Custom Properties des Plugins (--lr-*), danach nur die Stellen, an denen das
+   Plugin feste Werte (Radien, Schatten, Weiß) verwendet. Gleiche Selektoren wie
+   im Plugin (inkl. :not(#lr-z)), damit die Reihenfolge entscheidet.
+   ========================================================================== */
+
+.lamar-rechner {
+  --lr-accent: var(--c-ink);
+  --lr-accent-strong: var(--c-ink);
+  --lr-accent-soft: var(--c-paper-2);
+  --lr-text: var(--c-ink);
+  --lr-muted: var(--c-text-muted);
+  --lr-border: var(--c-line);
+  --lr-border-strong: oklch(0.62 0.014 85);
+  --lr-bg: #fff;
+  --lr-soft: var(--c-paper-2);
+  --lr-radius: var(--radius);
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+@supports (color: color-mix(in srgb, red 50%, black)) {
+  .lamar-rechner {
+    --lr-accent-strong: var(--c-ink);
+    --lr-accent-soft: var(--c-paper-2);
+  }
+}
+
+/* Fokus wie auf der restlichen Website */
+.lamar-rechner .lr-btn:not(#lr-z):focus-visible,
+.lamar-rechner .lr-control:not(#lr-z):focus-visible,
+.lamar-rechner summary:focus-visible,
+.lamar-rechner .lr-seg-input:focus-visible + label,
+.lamar-rechner .lr-consent input:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* Eingabefelder: eckig wie die Buttons */
+.lamar-rechner .lr-control:not(#lr-z) { border-radius: var(--radius); }
+.lamar-rechner .lr-control:not(#lr-z):focus { border-color: var(--c-ink); box-shadow: 0 0 0 1px var(--c-ink); }
+.lamar-rechner .lr-stepper,
+.lamar-rechner .lr-seg label,
+.lamar-rechner .lr-distance-status,
+.lamar-rechner .lr-status:not(:empty) { border-radius: var(--radius); }
+.lamar-rechner .lr-step:not(#lr-z):active { background: var(--c-ink); color: var(--c-signal); }
+
+/* Leistungs-Reiter: Frachtbrief-Kacheln, aktiv = Tinte mit gelbem Icon */
+.lamar-rechner .lr-modes { gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); }
+.lamar-rechner .lr-mode:not(#lr-z) {
+  min-height: 5.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--c-paper);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-stretch: 110%;
+}
+.lamar-rechner .lr-mode:not(#lr-z):hover { background: var(--c-paper-2); }
+.lamar-rechner .lr-mode[aria-selected="true"]:not(#lr-z) {
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+  box-shadow: inset 0 -4px 0 var(--c-signal);
+}
+.lamar-rechner .lr-mode[aria-selected="true"]:not(#lr-z) .lr-mode-icon { color: var(--c-signal); }
+
+/* Abschnitte */
+.lamar-rechner .lr-section { background: var(--c-paper); border-color: var(--c-line); }
+.calc-page .lamar-rechner .lr-section { background: #fff; }
+.lamar-rechner .lr-section-title,
+.lamar-rechner details.lr-section--fold > summary .lr-section-title {
+  font-size: var(--fs-md);
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.005em;
+}
+.lamar-rechner .lr-label { font-weight: 650; }
+.lamar-rechner .lr-req { color: var(--c-text-muted); }
+.lamar-rechner .lr-badge { background: var(--c-signal); color: var(--c-signal-ink); border-radius: var(--radius); }
+.lamar-rechner .lr-seg-input:checked + label { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-text-on-ink); }
+
+/* Preis nur per E-Mail: Hinweis statt Schätzung */
+.lamar-rechner .lr-email-note {
+  border: 0;
+  border-left: 4px solid var(--c-signal);
+  border-radius: 0;
+  background: var(--c-paper-2);
+  color: var(--c-text);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+/* Schätzung: Tintenfläche, Betrag in Signalgelb */
+.lamar-rechner .lr-estimate {
+  border: 0;
+  border-top: 4px solid var(--c-signal);
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+  padding: var(--sp-5);
+}
+.lamar-rechner .lr-estimate-title {
+  color: var(--c-text-on-ink-muted);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  font-stretch: 112%;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.lamar-rechner .lr-total-amount {
+  color: var(--c-signal);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+.lamar-rechner .lr-total-vat,
+.lamar-rechner .lr-disclaimer,
+.lamar-rechner .lr-lines th,
+.lamar-rechner .lr-line-detail { color: var(--c-text-on-ink-muted); }
+.lamar-rechner .lr-breakdown { border-top-color: var(--c-ink-3); }
+.lamar-rechner .lr-breakdown > summary { color: var(--c-text-on-ink); text-decoration: underline; text-decoration-color: var(--c-signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lamar-rechner .lr-lines th,
+.lamar-rechner .lr-lines td { border-bottom-color: var(--c-ink-3); }
+.lamar-rechner .lr-estimate :focus-visible { outline-color: var(--c-signal); }
+
+/* Anzahlung + Umzugsvolumen/Team in der Tintenfläche */
+.lamar-rechner .lr-deposit { color: var(--c-signal); }
+.lamar-rechner .lr-meta li {
+  border-color: var(--c-ink-3);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-text-on-ink);
+}
+
+/* Datei-Upload: eckig wie die übrigen Felder */
+.lamar-rechner .lr-file-btn:not(#lr-z),
+.lamar-rechner .lr-file,
+.lamar-rechner .lr-file-remove:not(#lr-z) { border-radius: var(--radius); }
+.lamar-rechner .lr-file-btn:not(#lr-z) { border-color: var(--c-line); background: #fff; color: var(--c-ink); font-weight: 650; }
+.lamar-rechner .lr-file-btn:not(#lr-z):hover { border-color: var(--c-ink); }
+.lamar-rechner .lr-file-input:focus-visible + .lr-file-btn:not(#lr-z) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.lamar-rechner .lr-file { background: var(--c-paper-2); border-color: var(--c-line); }
+
+/* Einwilligung + Absenden (wie die gelben Buttons der Website) */
+.lamar-rechner .lr-consent input { accent-color: var(--c-ink); }
+.lamar-rechner .lr-consent a { color: var(--c-ink); text-decoration-color: var(--c-signal); text-decoration-thickness: 2px; }
+.lamar-rechner .lr-submit:not(#lr-z) {
+  min-height: 3.25rem;
+  border: 2px solid var(--c-signal);
+  border-radius: var(--radius);
+  background: var(--c-signal);
+  color: var(--c-signal-ink);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  font-stretch: 110%;
+  box-shadow: none;
+  transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+.lamar-rechner .lr-submit:not(#lr-z):hover { filter: none; background: var(--c-signal-strong); border-color: var(--c-signal-strong); }
+
+/* Bestätigung */
+.lamar-rechner .lr-alert,
+.lamar-rechner .lr-done {
+  border: 0;
+  border-top: 4px solid var(--c-signal);
+  border-radius: 0;
+  background: var(--c-ink);
+  color: var(--c-text-on-ink);
+}
+.lamar-rechner .lr-done-title { color: var(--c-signal); font-stretch: 112%; font-size: var(--fs-lg); }
+
+/* Mini-Summe beim Scrollen */
+.lamar-rechner .lr-sticky {
+  border-radius: var(--radius);
+  background: var(--c-ink);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.lamar-rechner .lr-sticky-amount { color: var(--c-signal); }
+@media (max-width: 47.99rem) {
+  /* nicht hinter der festen Anruf-/Rechner-Leiste verschwinden */
+  .lamar-rechner .lr-sticky { bottom: calc(3.25rem + 12px); }
+}
+
+/* Auf der Rechner-Seite (Spalte neben der Kontakt-Box) */
+.calc-main { min-width: 0; }
+
+/* Abschnittstitel innerhalb des Rahmens statt auf der Rahmenlinie */
+.lamar-rechner fieldset.lr-section > legend.lr-section-title {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.lamar-rechner fieldset.lr-section > legend.lr-section-title ~ * { clear: both; }
