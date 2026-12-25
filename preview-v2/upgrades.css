@@ -1,0 +1,33 @@
+.lt-info{font:500 14px/1.45 Archivo,Arial,sans-serif;background:#fff2cb;color:#172131;padding:10px 16px;border-radius:8px;margin:12px auto;max-width:1120px}
+.lt-info a,.lt-switch a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lt-switch{font:500 14px/1.5 Archivo,sans-serif;padding:16px;text-align:center;background:#18202a;color:#fff}
+.lr-contact:disabled{opacity:.64}
+.lt-new .hero h1{font-size:clamp(2rem,4.2vw,4.15rem);max-width:21ch;text-wrap:balance}
+.lt-new .hero__body{padding-block:clamp(30px,5vw,85px)}
+.lt-new .hero__kicker{margin-bottom:14px}
+.lt-new .hero__text{max-width:52ch}
+.lt-new .hero__actions{margin-top:22px}
+.lt-stars{font:600 15px/1.4 Archivo,sans-serif;display:inline-block;color:white!important;margin-top:22px;text-decoration:none}
+.lt-stars span{color:#ffbf27;letter-spacing:1px}
+.lt-price{padding:18px 22px;background:#151c25;color:#fff;border-radius:12px;margin:16px 0;line-height:1.55;font:500 16px/1.55 Archivo,sans-serif}
+.lt-price strong{color:#ffc12c;font-size:clamp(19px,2.2vw,28px);display:block}
+.lt-price small{display:block;color:#e4e9ef}
+.lt-price summary{cursor:pointer;color:#ffc12c}
+.lt-price ul{list-style:none;padding:0;margin:0}
+.lt-price li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff36;padding:6px 0}
+.lt-price li b{white-space:nowrap}
+.lt-price details{margin:8px 0}
+.lt-jumps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lt-jumps button{border:1px solid #adb9c4;font:600 14px Archivo,sans-serif;border-radius:20px;padding:9px 13px;color:#192637;background:white;cursor:pointer}
+.lt-jumps button:hover{background:#ffbf27}
+.lr-section,.lt-price{scroll-margin-top:110px}
+@media(max-width:560px){.lt-new .hero h1{font-size:clamp(28px,8.2vw,42px)}.lt-price{padding:15px}.lt-jumps button{font-size:13px}}
+.lt-new #local-meta{margin:8px 0;font-weight:650}
+.lt-faq{padding-block:42px}
+.lt-faq h2{font-size:clamp(24px,3vw,38px);max-width:35ch;margin-bottom:20px}
+.lt-faq details{border-top:1px solid #d6dae0;padding:16px 0}
+.lt-faq summary{font-weight:650;cursor:pointer}
+.lt-faq p{max-width:78ch;margin-top:12px}
+.lt-faq a{color:inherit;text-decoration:underline}
+.lt-jumps{max-height:132px;overflow:auto}
+.lt-jumps button[hidden]{display:none}
